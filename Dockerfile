@@ -3,6 +3,9 @@ FROM python:3.11-slim
 ENV U2NET_HOME=/models \
     OMP_NUM_THREADS=2
 
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
 COPY requirements.txt .
